@@ -5,11 +5,12 @@
 #include <iostream>
 #include <ostream>
 #include <vector>
+#include <unordered_map>
 #include <algorithm>
 
 class Database {
     private:
-        std::vector<Data> data;
+        std::unordered_map<std::string, Data> data;
 
     public:
         Database() {}
@@ -17,41 +18,26 @@ class Database {
         std::vector<Data> find(std::string target) {
             std::vector<Data> filteredItems;
 
-            for (Data item : this->data) {
-                if(item.getTarget().find(target) != std::string::npos) {
-                    filteredItems.push_back(item);
-                }
+            if (this->data.contains(target)) {
+                filteredItems.push_back(this->data.at(target));
             }
 
             return filteredItems;
         }
 
         void add(Data item) {
-            this->data.push_back(item);
+            this->data.insert({item.getTarget(), item});
         }
 
         int remove(std::string target) {
-            std::vector<Data> newData;
-            int amountRemovedItems = 0;
+            this->data.erase(target);
 
-            for (Data item : this->data) {
-                if(item.getTarget() != target) {
-                    newData.push_back(item);
-                } else {
-                    amountRemovedItems++;
-                }
-            }
-
-            this->data = newData;
-
-            return amountRemovedItems;
+            return this->data.size();
         }
 
         void update(std::string target, std::string value) {
-            for (Data item : this->data) {
-                if(item.getTarget() == target) {
-                    item.setValue(value);
-                }
+            if (this->data.contains(target)) {
+                this->data.at(target).setValue(value);
             }
         }
 };
