@@ -8,10 +8,15 @@ int main() {
     Database* dataBase = new Database();
 
     while(isRunning) {
-        std::vector<Command> commands = checkUserCliInput();
+        try {
+            std::vector<Command> commands = checkUserCliInput();
 
-        for (Command command : commands) {
-            executeCommand(command, dataBase);
+            for (Command command : commands) {
+                executeCommand(command, dataBase);
+            }
+        } catch(...) {
+            printStr("Invalid input!");
+            isRunning = false;
         }
     }
 
