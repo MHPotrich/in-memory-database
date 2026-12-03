@@ -8,34 +8,52 @@
 int main(int argc, char* argv[]) {
     bool isRunning = true;
     Database* dataBase = new Database();
+    enum states {
+        test,
+        server,
+        cli
+    };
+    int selectedState;
 
     if (argc > 1) {
         for(int i = 1; i < argc; i++) {
             std::string arg = argv[i];
 
             if (arg == "--test" || arg == "-t") {
-                std::cout << "--- Running tests ---" << std::endl;
+                selectedState = states::test;
+            }
 
-                testGet();
-                testDelete();
+            if (arg == "--server" || arg == "-s") {
+                selectedState = states::server;
+            }
 
-                std::cout << "--- Finished tests ---" << std::endl;
-
-                return 0;
+            if (arg == "--cli" || arg == "-c") {
+                selectedState = states::cli;
             }
         }
     }
 
-    while(isRunning) {
-        try {
-            std::vector<Command> commands = checkUserCliInput();
+    if (selectedState == states::test) {
+        std::cout << "--- Running tests ---" << std::endl;
 
-            for (Command command : commands) {
-                executeCommand(command, dataBase);
+        testGet();
+        testDelete();
+
+        std::cout << "--- Finished tests ---" << std::endl;
+    }
+
+    if (selectedState == states::cli) {
+        while(isRunning) {
+            try {
+                std::vector<Command> commands = checkUserCliInput();
+
+                for (Command command : commands) {
+                    executeCommand(command, dataBase);
+                }
+            } catch(...) {
+                printError("Invalid input!");
+                isRunning = false;
             }
-        } catch(...) {
-            printError("Invalid input!");
-            isRunning = false;
         }
     }
 
