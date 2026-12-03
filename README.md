@@ -3,12 +3,24 @@
 ## Execution
 
 ### Run with GCC
-- Compile: ```$ g++ -o in-memory-database ./src/cli.cpp ./src/execution.cpp ./src/test.cpp ./src/main.cpp```
-- Run: ```$ ./in-memory-database --cli```
+Compile:
+```bash
+$ g++ -o in-memory-database ./src/cli.cpp ./src/execution.cpp ./src/test.cpp ./src/main.cpp
+```
+Run:
+```bash
+$ ./in-memory-database --cli
+```
 
 ### Run with Docker
-- Build: ```$ docker build -t in-memory-database .```
-- Run: ```$ docker run -it in-memory-database:latest```
+Build:
+```bash
+$ docker build -t in-memory-database .
+```
+Run:
+```bash
+$ docker run -it in-memory-database:latest
+```
 
 ## Examples
 
