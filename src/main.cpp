@@ -1,6 +1,8 @@
 #include "database.h"
 #include "execution.h"
 #include "cli.h"
+#include "command.h"
+#include "test.h"
 #include <vector>
 
 int main(int argc, char* argv[]) {
@@ -12,7 +14,13 @@ int main(int argc, char* argv[]) {
             std::string arg = argv[i];
 
             if (arg == "--test" || arg == "-t") {
-                // TODO: tests
+                std::cout << "--- Running tests ---" << std::endl;
+
+                testGet();
+                testDelete();
+
+                std::cout << "--- Finished tests ---" << std::endl;
+
                 return 0;
             }
         }
@@ -26,7 +34,7 @@ int main(int argc, char* argv[]) {
                 executeCommand(command, dataBase);
             }
         } catch(...) {
-            printStr("Invalid input!");
+            printError("Invalid input!");
             isRunning = false;
         }
     }
