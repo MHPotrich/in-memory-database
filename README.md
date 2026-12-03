@@ -3,8 +3,8 @@
 ## Execution
 
 ### Run with GCC
-- Compile: ```$ g++ -o in-memory-database ./src/cli.cpp ./src/execution.cpp ./src/main.cpp```
-- Run: ```$ ./in-memory-database```
+- Compile: ```$ g++ -o in-memory-database ./src/cli.cpp ./src/execution.cpp ./src/test.cpp ./src/main.cpp```
+- Run: ```$ ./in-memory-database --cli```
 
 ### Run with Docker
 - Build: ```$ docker build -t in-memory-database .```
