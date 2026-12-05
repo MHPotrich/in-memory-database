@@ -27,7 +27,7 @@ docker run -it in-memory-database:latest
 ### Create item
 Input:
 ```bash
-> SET user:1:name "test"
+SET user:1:name "test"
 ```
 
 Output:
@@ -38,7 +38,7 @@ OK
 ### Get single item
 Input:
 ```bash
-> GET user:1:name
+GET user:1:name
 ```
 
 Output:
@@ -49,7 +49,7 @@ Output:
 ### Delete item
 Input:
 ```bash
-> DEL user:1:name
+DEL user:1:name
 ```
 
 Output:
@@ -60,7 +60,7 @@ Output:
 ### Check if item exists
 Input:
 ```bash
-> EXISTS user:1:name
+EXISTS user:1:name
 ```
 
 Output:
@@ -71,10 +71,10 @@ Output:
 ### Increase item value
 Input:
 ```bash
-> SET number "1"
+SET number "1"
 ```
 ```bash
-> INCR number
+INCR number
 ```
 
 Output:
@@ -85,10 +85,10 @@ Output:
 ### Increase item value by amount
 Input:
 ```bash
-> SET number "1"
+SET number "1"
 ```
 ```bash
-> INCRBY number "3"
+INCRBY number "3"
 ```
 
 Output:
@@ -99,10 +99,10 @@ Output:
 ### Decrease item value
 Input:
 ```bash
-> SET number "5"
+SET number "5"
 ```
 ```bash
-> DECR number
+DECR number
 ```
 
 Output:
@@ -113,10 +113,10 @@ Output:
 ### Decrease item value by amount
 Input:
 ```bash
-> SET number "5"
+SET number "5"
 ```
 ```bash
-> DECRBY number "2"
+DECRBY number "2"
 ```
 
 Output:
@@ -127,10 +127,10 @@ Output:
 ### Append string to item value
 Input:
 ```bash
-> SET test "append"
+SET test "append"
 ```
 ```bash
-> APPEND test " test"
+APPEND test " test"
 ```
 
 Output:
