@@ -59,7 +59,7 @@ int main(int argc, char* argv[]) {
     }
 
     if (selectedState == states::server) {
-
+        initServer();
     }
 
     return 0;
