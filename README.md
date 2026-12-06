@@ -137,3 +137,6 @@ Output:
 ```bash
 (integer) 11
 ```
+
+## Dependencies
+- cpp-httplib: https://github.com/yhirose/cpp-httplib
