@@ -3,6 +3,7 @@
 #include "cli.h"
 #include "command.h"
 #include "test.h"
+#include "server.h"
 #include <vector>
 
 int main(int argc, char* argv[]) {
@@ -55,6 +56,10 @@ int main(int argc, char* argv[]) {
                 isRunning = false;
             }
         }
+    }
+
+    if (selectedState == states::server) {
+
     }
 
     return 0;
