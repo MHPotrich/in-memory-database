@@ -106,6 +106,17 @@ class Command {
             }
         }
 
+        Command(std::string operation, std::string target) {
+            this->setOperation(operation);
+            this->setTarget(target);
+        }
+
+        Command(std::string operation, std::string target, std::string value) {
+            this->setOperation(operation);
+            this->setTarget(target);
+            this->setValue(value);
+        }
+
         int getOperation() {
             return this->operation;
         }

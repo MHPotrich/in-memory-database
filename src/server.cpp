@@ -1,15 +1,36 @@
 #include "server.h"
 #include "httplib.h"
+#include "command.h"
+#include "execution.h"
+#include "database.h"
 
 #define PORT 6379
 #define IP "0.0.0.0"
 
 void initServer() {
-    httplib::Server svr;
+    httplib::Server server;
+    Database* dataBase = new Database();
 
-    svr.Get("/", [](const httplib::Request&, httplib::Response& res) {
-        res.set_content("Hello, World!", "text/plain");
+    server.Get("/health", [](const httplib::Request&, httplib::Response& response) {
+        response.set_content("in-memory-database is running!", "text/plain");
     });
 
-    svr.listen(IP, PORT);
+    server.Get("/get/:target", [dataBase](const httplib::Request& request, httplib::Response& response) {
+        auto target = request.path_params.at("target");
+        auto command = new Command("GET", target);
+        std::vector<Data> matchData = dataBase->find(command->getTarget());
+        std::string responseText;
+
+        if (matchData.size() > 0) {
+            for (int i = 0; i < matchData.size(); i++) {
+                responseText = responseText + matchData.at(i).getValue() + "\n";
+            }
+
+            response.set_content(responseText, "text/plain");
+        } else {
+            response.set_content("(nil)", "text/plain");
+        }
+    });
+
+    server.listen(IP, PORT);
 }
