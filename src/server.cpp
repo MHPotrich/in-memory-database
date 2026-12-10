@@ -15,7 +15,7 @@ void initServer() {
         response.set_content("in-memory-database is running!", "text/plain");
     });
 
-    server.Get("/get/:target", [dataBase](const httplib::Request& request, httplib::Response& response) {
+    server.Get("/data/:target", [dataBase](const httplib::Request& request, httplib::Response& response) {
         auto target = request.path_params.at("target");
         auto command = new Command("GET", target);
         std::vector<Data> matchData = dataBase->find(command->getTarget());
@@ -30,6 +30,14 @@ void initServer() {
         } else {
             response.set_content("(nil)", "text/plain");
         }
+    });
+
+    server.Delete("/data/:target", [dataBase](const httplib::Request& request, httplib::Response& response) {
+        auto target = request.path_params.at("target");
+        auto command = new Command("DEL", target);
+        int amountMatchs = dataBase->remove(command->getTarget());
+
+        response.set_content("(integer) " + std::to_string(amountMatchs), "text/plain");
     });
 
     server.listen(IP, PORT);
