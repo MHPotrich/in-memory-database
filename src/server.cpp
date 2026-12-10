@@ -40,5 +40,20 @@ void initServer() {
         response.set_content("(integer) " + std::to_string(amountMatchs), "text/plain");
     });
 
+    server.Post("/data", [dataBase](const httplib::Request& request, httplib::Response& response) {
+        std::string id = req.get_param_value("id");
+        std::string value = req.get_param_value("value");
+
+        if (id.empty() == false && value.empty() == false) {
+            Data *newData = new Data(id, value);
+
+            dataBase->add(*newData);
+
+            response.set_content("OK", "text/plain");
+        } else {
+            response.set_content("(error) ERR ", "text/plain");
+        }
+    });
+
     server.listen(IP, PORT);
 }
